@@ -9,7 +9,7 @@
         "format:check": "prettier --check \"**/*.mc\""
     },
     "devDependencies": {
-        "@markw65/prettier-plugin-monkeyc": "1.0.69",
+        "@markw65/prettier-plugin-monkeyc": "1.0.70",
         "prettier": "3.9.10"
     }
 }
