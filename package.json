@@ -10,6 +10,6 @@
     },
     "devDependencies": {
         "@markw65/prettier-plugin-monkeyc": "1.0.70",
-        "prettier": "3.9.10"
+        "prettier": "3.10.1"
     }
 }
