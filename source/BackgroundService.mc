@@ -10,6 +10,9 @@ import Toybox.System;
 //! back to the main app through Background.exit -> onBackgroundData.
 (:background)
 class BackgroundService extends System.ServiceDelegate {
+    //! The address asked: the settings may change before its answer comes.
+    private var _url as String = "";
+
     //! Constructor
     public function initialize() {
         ServiceDelegate.initialize();
@@ -30,6 +33,7 @@ class BackgroundService extends System.ServiceDelegate {
             return;
         }
 
+        _url = url;
         var options = {
             :method => Communications.HTTP_REQUEST_METHOD_GET,
             :responseType => Communications.HTTP_RESPONSE_CONTENT_TYPE_JSON,
@@ -49,6 +53,7 @@ class BackgroundService extends System.ServiceDelegate {
         if (responseCode == 200 && data instanceof Dictionary) {
             var stats = data.get("stats");
             if (stats instanceof Dictionary) {
+                stats.put(StatsStore.KEY_URL, _url);
                 Background.exit(stats as Application.PropertyValueType);
                 return;
             }
