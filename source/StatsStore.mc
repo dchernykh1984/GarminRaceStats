@@ -10,6 +10,9 @@ module StatsStore {
     //! Storage key under which the latest fetched `stats` dictionary is cached.
     const STORAGE_STATS = "stats";
 
+    //! Key under which the figures carry the address they were asked at.
+    const KEY_URL = "request_url";
+
     // Property ids declared in resources/settings/settings.xml.
     const PROP_BASE_URL = "baseUrl";
     const PROP_COMPETITION_ID = "competitionId";
@@ -26,17 +29,21 @@ module StatsStore {
     const DEFAULT_ROW_COUNT = 1;
 
     //! Cache the freshly fetched per-bib stats dictionary.
-    //! @param stats The `stats` object from the site response
+    //! @param stats The `stats` object from the site response, with its KEY_URL
     function save(stats as Dictionary) as Void {
         Application.Storage.setValue(STORAGE_STATS, stats as Application.Storage.ValueType);
     }
 
-    //! The cached stats dictionary, or null when nothing has been fetched yet.
+    //! The cached stats dictionary, or null when nothing has been fetched yet for
+    //! the race and bib set now: the last race's place would read as this one's.
     //! @return The cached dictionary, or null
     function load() as Dictionary? {
         var stats = Application.Storage.getValue(STORAGE_STATS);
         if (stats instanceof Dictionary) {
-            return stats as Dictionary;
+            var url = stats.get(KEY_URL);
+            if (url instanceof String && url.equals(buildRequestUrl())) {
+                return stats as Dictionary;
+            }
         }
         return null;
     }
