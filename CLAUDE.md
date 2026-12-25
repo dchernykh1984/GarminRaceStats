@@ -35,4 +35,5 @@ dumb.
 
 - `shipping-a-change` - branch, commit, open the PR, watch CI to green.
 - `review-cycle` - review a branch or PR and land the fixes.
+- `releasing` - from the release PR to the Connect IQ Store: the upload steps and texts.
 - `race-stats-contract` - the server contract shared with AmazfitRaceStats.
