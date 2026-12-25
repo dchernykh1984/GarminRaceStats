@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.1](https://github.com/dchernykh1984/GarminRaceStats/compare/garmin-race-stats-v0.7.0...garmin-race-stats-v0.7.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* **field:** the last race's place and gaps are not shown for the next one: with another race or bib set the field shows -- until the site answers for it ([359246c](https://github.com/dchernykh1984/GarminRaceStats/commit/359246c911c11ea03c5982d86df37c397902ee43))
+
 ## [0.7.0](https://github.com/dchernykh1984/GarminRaceStats/compare/garmin-race-stats-v0.6.1...garmin-race-stats-v0.7.0) (2026-10-15)
 
 
